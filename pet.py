@@ -62,23 +62,35 @@ class Pet:
         return self.current_animation
 
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
     
 
-    def update_status(self, status, value):
-        '''
-        is called after/when peforming some sort of pet-care activity as
-        the player. Essentially a setter function but for any one of our
-        statuses as they all will have a range of [0, 1]. So will verify
-        the "after update" status and adjust to make valid if needed
+    def update_hunger(self, value):
+        self.hunger_status += value
 
-        (this might need to be changed if we run into the different
-        statuses needing some sort of design difference. )
+        if self.hunger_status < 0:
+            self.hunger_status = 0
+        elif self.hunger_status > 1:
+            self.hunger_status = 1
 
-        args:
-        status -str?- the relevant pet status we want to update
-        value -float- the +/- value that we will update our status with
-        '''
-        pass
+    def update_hydration(self, value):
+        self.hydration_status += value
+
+        if self.hydration_status < 0:
+            self.hydration_status = 0
+        elif self.hydration_status > 1:
+            self.hydration_status = 1
+
+    def update_energy(self, value):
+        self.energy_status += value
+
+        if self.energy_status < 0:
+            self.energy_status = 0
+        elif self.energy_status > 1:
+            self.energy_status = 1
+
+    def update_mood(self):
+        self.mood_status = (self.hunger_status + self.energy_status + self.hydration_status)/3
 
     def update_appearance(self, new_appearance):
         pass

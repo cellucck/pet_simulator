@@ -11,6 +11,7 @@ from player import Player
 import random
 from items import SMALL_ITEMS
 from purchase_conf import PurchaseConfirmation, CONF_BUTTONS
+from usage_conf import UsageConfirmation, UCONF_BUTTONS
 
 
 
@@ -20,13 +21,13 @@ SCREEN_HEIGHT = 640
 FPS = 60
 
 class Game:
-    def __init__(self, pet, player):
+    def __init__(self, player):
         pygame.init()
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
         self.clock = pygame.time.Clock()
 
         self.player = player
-        self.pet = pet
+        self.pet = self.player.get_pet()
         self.gameStateManager = GameStateManager('home')
         self.home = Home(self.screen, self.gameStateManager, self.pet,
                          self.player, BACKGROUND,
@@ -39,9 +40,12 @@ class Game:
                                self.player, [], GOAL_BUTTONS)
         self.purchase_confirmation = PurchaseConfirmation(self.screen, self.gameStateManager, 
                                                           self.pet, self.player, CONF_BUTTONS)
+        self.usage_confirmation = UsageConfirmation(self.screen, self.gameStateManager, self.pet,
+                                                    self.player, UCONF_BUTTONS)
         self.states = {'home':self.home, 'inventory':self.inventory,
                        'shop':self.shop, 'goal':self.goallog,
                        'purchase':self.purchase_confirmation, 
+                       'usage':self.usage_confirmation
                        }
 
 
@@ -81,7 +85,8 @@ class GameStateManager:
 
     def set_state(self, new_state):
         if new_state not in self.state_stack:
-            self.state_stack.append(new_state)
+            if new_state != 'purchase' and new_state != 'usage':
+                self.state_stack.append(new_state)
         self.current_state = new_state
 
     def go_back(self):
@@ -94,8 +99,8 @@ class GameStateManager:
 
 if __name__ == "__main__":
     reginald = Pet("Reginald")
-    user1 = Player('krcellucci@gmail.com', '123abc', 'krcellucci')
-    game = Game(reginald, user1)
+    user1 = Player('krcellucci@gmail.com', '123abc', 'krcellucci', reginald)
+    game = Game(user1)
 
     game.run()
 

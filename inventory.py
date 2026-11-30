@@ -85,6 +85,7 @@ class Inventory(Scene):
             sys.exit()
 
     def draw_owned_items(self):
+         self.owned_item_sprites.empty()
          owned_items = self.owned_items
          for i in range(len(owned_items)):
             new_size = (100, 100)
@@ -101,7 +102,20 @@ class Inventory(Scene):
                     True, True, Inventory.inspect_item)
             new_sprite = PetSprite(image, image, image, x+15, y+25)
             self.owned_item_sprites.add(new_sprite)
-    
+            self.reset_buttons()
+
+    def reset_buttons(self):
+         inventory_slots = self.buttons[3:]
+         print(len(self.owned_items))
+         for i in range(3+len(self.owned_items), len(inventory_slots)):
+              position = self.buttons[i].get_pos()
+              x = position[0]
+              y = position[1]
+              self.buttons[i] = Button(f"Count: []", x, y, 125, 125, 'bisque2', 
+                    'blanchedalmond', 'black',
+                    True, True, Inventory.inspect_item)
+              
+
     def inspect_item(self):
         mouse_pos = pygame.mouse.get_pos()
         for i in range(len(self.owned_items)):
@@ -109,6 +123,9 @@ class Inventory(Scene):
             product = self.owned_items[i]
             if button.rect.collidepoint(mouse_pos):
                 print(f"You've Inspected a {product.get_name()}")
+                self.player.set_unconfirmed_item(product)
+                self.gameStateManager.set_state('usage')
+                self.update_inventory()
 
             
         

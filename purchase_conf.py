@@ -63,7 +63,7 @@ btn_window = Button("Would you like to buy this item?", 120, 220, 400, 230,
                     "azure1", "azure1", "black", True, True, None)
 btn_no = Button("NO", 130, 400, 175, 40, 
                 "firebrick3", "firebrick1", "white", False, False, PurchaseConfirmation.go_back)
-btn_purchase = Button("PURCHASE", 315, 400, 175, 40,
+btn_purchase = Button("PURCHASE", 330, 400, 175, 40,
                 "darkolivegreen4", "darkolivegreen2", "white",
                 False, False, PurchaseConfirmation.buy_item)
 

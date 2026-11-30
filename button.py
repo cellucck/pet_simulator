@@ -44,6 +44,9 @@ class Button:
             self.text_surf = self.font.render(text, True, self.font_color)
             self.text_rect = self.text_surf.get_rect(midtop=self.rect.midtop)
 
+    def get_pos(self):
+        return (self.rect[0], self.rect[1])
+
     def get_color(self):
         '''Return current button color'''
         return self.color

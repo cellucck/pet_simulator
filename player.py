@@ -9,11 +9,11 @@ will happen as a result of the methods in this class
 '''
 
 class Player:
-    def __init__(self, email, password, username):
+    def __init__(self, email, password, username, pet):
         self.email: str = email
         self.password: str = password
         self.username: str = username 
-        self.pets: list = []
+        self.pet = pet
         self.credits: int = 50
         self.owned_items: list = []
         self.owned_quantities: list = []
@@ -32,8 +32,8 @@ class Player:
     def get_username(self):
         return self.username 
 
-    def get_pets(self):
-        return self.pets
+    def get_pet(self):
+        return self.pet
 
     def get_credits(self):
         return self.credits
@@ -60,54 +60,21 @@ class Player:
 
     def set_unconfirmed_item(self, new_product):
         self.unconfirmed_item = new_product
+
+    def interact_pet(self, item):
+        hunger_val = item.get_hunger_effect()
+        hydration_val = item.get_hydration_effect()
+        energy_val = item.get_energy_effect()
+        self.pet.update_hunger(hunger_val)
+        self.pet.update_hydration(hydration_val)
+        self.pet.update_energy(energy_val)
+        self.pet.update_mood()
+        if item.get_type() == True:
+            self.equip_pet(item)
     
     
-    def feed_pet(self, pet, food_item):
-        '''
-        method to feed a specified pet (in class player has multiple)
-        with a given food_item (will end up calling the pet.update_status
-        method)
 
-        arguments:
-        pet :pet: object of pet type, this is the pet we are feeding
-        food_item :consumable: the food_item we are using
-
-        returns:
-        None (for now)
-        '''
-        pass
-
-    def hydrate_pet(self, pet, drink_item):
-        '''
-        method to hydrate a specified pet (in class player has multiple)
-        with a given drink_item (will end up calling the pet.update_status
-        method)
-
-        arguments:
-        pet :pet: object of pet type, this is the pet we are feeding
-        drink_item :consumable: the drink_item we are using
-
-        returns:
-        None (for now)
-        '''
-        pass
-
-    def play_with_pet(self, pet, activity_item):
-        '''
-        method to play with a specified pet (in class player has multiple)
-        with a given activity_item (will end up calling the pet.update_status
-        method)
-
-        arguments:
-        pet :pet: object of pet type, this is the pet we are feeding
-        activity_item :consumable: the toy/activity item we are using
-
-        returns:
-        None (for now)
-        '''
-        pass
-
-    def equip_pet(self, pet, wearable_item):
+    def equip_pet(self, wearable_item):
         '''
         method to equip pet with a new wearable item from a player's
         inventory (will end up calling the update_appearance)
@@ -194,5 +161,5 @@ class Player:
 
 
 
-    
+
 
