@@ -5,13 +5,15 @@ from shop import Shop, SHOP_BUTTONS, SHOP_SPRITES #MESSAGE_SPRITES
 from home import Home, HOME_SPRITES, HOME_BUTTONS, BACKGROUND
 from button import Button
 from pet_sprite import PetSprite
-from goal_log import GoalLog, GOAL_BUTTONS
 from pet import Pet
 from player import Player
 import random
 from items import SMALL_ITEMS
 from purchase_conf import PurchaseConfirmation, CONF_BUTTONS
 from usage_conf import UsageConfirmation, UCONF_BUTTONS
+from SaveLoadManager import SaveLoadSystem
+from cant_buy import CantBuy, CANTBUY_BUTTONS
+from bought_noti import DidBuy, DIDBUY_BUTTONS
 
 
 
@@ -21,7 +23,7 @@ SCREEN_HEIGHT = 640
 FPS = 60
 
 class Game:
-    def __init__(self, player):
+    def __init__(self, player, saveloadmanager):
         pygame.init()
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
         self.clock = pygame.time.Clock()
@@ -29,23 +31,30 @@ class Game:
         self.player = player
         self.pet = self.player.get_pet()
         self.gameStateManager = GameStateManager('home')
+        self.SaveLoadManager = saveloadmanager
         self.home = Home(self.screen, self.gameStateManager, self.pet,
                          self.player, BACKGROUND,
-                         HOME_BUTTONS, HOME_SPRITES)
+                         HOME_BUTTONS, HOME_SPRITES, self.SaveLoadManager)
         self.inventory = Inventory(self.screen, self.gameStateManager, self.pet, 
-                                   self.player, INVENTORY_BUTTONS)
+                                   self.player, INVENTORY_BUTTONS, self.SaveLoadManager)
         self.shop = Shop(self.screen, self.gameStateManager, self.pet, self.player,
-                         None, SHOP_BUTTONS, SHOP_SPRITES, SMALL_ITEMS)
-        self.goallog = GoalLog(self.screen, self.gameStateManager, self.pet, 
-                               self.player, [], GOAL_BUTTONS)
+                         None, SHOP_BUTTONS, SHOP_SPRITES, SMALL_ITEMS, self.SaveLoadManager)
         self.purchase_confirmation = PurchaseConfirmation(self.screen, self.gameStateManager, 
-                                                          self.pet, self.player, CONF_BUTTONS)
+                                                          self.pet, self.player, CONF_BUTTONS,
+                                                          self.SaveLoadManager)
         self.usage_confirmation = UsageConfirmation(self.screen, self.gameStateManager, self.pet,
-                                                    self.player, UCONF_BUTTONS)
+                                                    self.player, UCONF_BUTTONS,
+                                                    self.SaveLoadManager)
+        self.cant_buy = CantBuy(self.screen, self.gameStateManager, self.pet, self.player,
+                                self.SaveLoadManager, CANTBUY_BUTTONS)
+        self.did_buy = DidBuy(self.screen, self.gameStateManager, self.pet, self.player,
+                              self.SaveLoadManager, DIDBUY_BUTTONS)
         self.states = {'home':self.home, 'inventory':self.inventory,
-                       'shop':self.shop, 'goal':self.goallog,
+                       'shop':self.shop,
                        'purchase':self.purchase_confirmation, 
-                       'usage':self.usage_confirmation
+                       'usage':self.usage_confirmation,
+                       'broke':self.cant_buy, 
+                       'did_buy':self.did_buy
                        }
 
 
@@ -98,9 +107,15 @@ class GameStateManager:
 
 
 if __name__ == "__main__":
+    SaveLoadManager = SaveLoadSystem(".save", "save_data")
     reginald = Pet("Reginald")
-    user1 = Player('krcellucci@gmail.com', '123abc', 'krcellucci', reginald)
-    game = Game(user1)
+    user1 = Player('krcellucci@gmail.com', '123abc', 'krcellucci',
+                   reginald)
+
+    saved_user = SaveLoadManager.load_game_data(["player"], [Player('krcellucci@gmail.com', '123abc', 'krcellucci',
+                   reginald)])
+    game = Game(saved_user, SaveLoadManager)
+
 
     game.run()
 

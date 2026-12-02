@@ -71,8 +71,6 @@ class Player:
         self.pet.update_hydration(hydration_val)
         self.pet.update_energy(energy_val)
         self.pet.update_mood()
-        if item.get_type() == True:
-            self.equip_pet(item)
     
     
 
@@ -116,8 +114,8 @@ class Player:
             print("You don't have enough money to buy this item!")
             
         else:
-            print(f"You've successfully Bought a {name}!")
-            print(f"{name} has been added to your inventory")
+            #print(f"You've successfully Bought a {name}!")
+            #print(f"{name} has been added to your inventory")
             self.credits -= cost
             if shop_item in self.inventory:
                 self.inventory[shop_item] += 1
@@ -126,8 +124,6 @@ class Player:
             self.update_items()
             self.update_quantities()
 
-        for item in self.inventory:
-            print(f'{item.get_name()} : {self.inventory[item]}')
 
        
 

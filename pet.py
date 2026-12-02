@@ -16,7 +16,7 @@ class Pet:
         self.hydration_status: float = 0.75
         self.mood_status: float = (self.hunger_status + self.energy_status + self.hydration_status)/3
         self.status_list = [self.hunger_status, self.hydration_status, self.mood_status, self.energy_status]
-        self.outfit = None
+        self.outfit = []
         self.current_animation = None #stand still
         
 
@@ -49,6 +49,7 @@ class Pet:
     #these might get combined (e.g. self.appearance)
     def get_outfit(self):
         return self.outfit
+    
     def get_footware(self):
         return self.footware
     def get_color(self):
@@ -89,4 +90,4 @@ class Pet:
         self.mood_status = (self.hunger_status + self.energy_status + self.hydration_status)/3
 
     def update_outfit(self, new_article):
-        self.outfit = new_article
+        self.outfit.append(new_article)

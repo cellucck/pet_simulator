@@ -12,18 +12,22 @@ SCREEN_HEIGHT = 640
 
 class Home(Scene):
     def __init__(self, display, gameStateManager, pet, 
-                 player, background, button_list, sprites_list):
-        super().__init__(display, gameStateManager, pet, player)
+                 player, background, button_list, sprites_list,
+                 saveloadmanager):
+        super().__init__(display, gameStateManager, pet, player, saveloadmanager)
         self.buttons = button_list
         self.sprites = sprites_list
         self.background = background
         self.status_list = ["hunger", "hydration", "mood", "energy"]
-        self.pet_outfit = self.pet.get_outfit()
-        if self.pet_outfit is not None:
-            image = pygame.image.load(self.pet_outfit.get_image_path())
-            image = pygame.transform.scale(image, new_size)
-            oufit_sprite = PetSprite(image, image, image, 225, 220)
-            self.sprites.add(oufit_sprite)
+        self.pet_outfit = []
+        self.outfit_sprites = pygame.sprite.Group()
+        if len(self.pet_outfit) != 0:
+            for article in self.pet_outfit:
+                new_size = (450, 450)
+                image = pygame.image.load(article.get_image_path())
+                image = pygame.transform.scale(image, new_size)
+                article_sprite = PetSprite(image, image, image, 225, 220)
+                self.outfit_sprites.add(article_sprite)
 
     def run(self):
         self.display.blit(self.background, (0, 0))
@@ -40,9 +44,9 @@ class Home(Scene):
 
         self.adjust_status()
         self.update_credits()
-        if self.pet.get_outfit() != self.pet_outfit:
-            self.update_outfit()
+        self.update_outfit()
         self.sprites.draw(self.display)
+        self.outfit_sprites.draw(self.display)
         for button in self.buttons:
             button.draw(self.display)
 
@@ -67,9 +71,6 @@ class Home(Scene):
     def open_play(self):
         self.gameStateManager.set_state('inventory')
 
-    def open_goals(self):
-        self.gameStateManager.set_state('goal')
-
     def adjust_status(self):
         self.buttons[8].change_length(125*self.pet.get_hunger())
         self.buttons[9].change_length(125*self.pet.get_hydration())
@@ -81,13 +82,19 @@ class Home(Scene):
                      'green3', 'green3', 'white', False, False, None)
 
     def update_outfit(self):
-        new_size = (450, 450)
-        self.pet_outfit = self.pet.get_outfit()
-        image = pygame.image.load(self.pet_outfit.get_image_path())
-        image = pygame.transform.scale(image, new_size)
-        oufit_sprite = PetSprite(image, image, image, 225, 220)
-        self.sprites.add(oufit_sprite)
+        if self.pet_outfit != self.pet.get_outfit():
+            self.outfit_sprites.empty()
+            for article in self.pet.get_outfit():
+                self.pet_outfit.append(article)
+                new_size = (450, 450)
+                image = pygame.image.load(article.get_image_path())
+                image = pygame.transform.scale(image, new_size)
+                article_sprite = PetSprite(image, image, image, 225, 220)
+                self.outfit_sprites.add(article_sprite)
 
+
+    def save_data(self):
+        self.saveLoadManager.save_game_data([self.player, self.pet], ["player", "pet"])
 
 
 # Instantiate buttons
@@ -97,8 +104,8 @@ btn_shop = Button("Open Shop", 15, SCREEN_HEIGHT - 150 , 200, 50,
                   "cadetblue", "cadetblue1","cornsilk", False, False, Home.open_shop)
 btn_quit = Button("Quit Game", 15, SCREEN_HEIGHT - 75, 200, 50,
                   "brown3", "brown2","cornsilk", False, False, Home.quit_game)
-btn_goals = Button("Goals", 15, SCREEN_HEIGHT - 300, 200, 50,
-                    "darkseagreen4", "darkseagreen3","cornsilk", False, False, Home.open_goals)
+btn_save = Button("SAVE", 230, SCREEN_HEIGHT - 75, 200, 50,
+                    "darkseagreen4", "darkseagreen3","cornsilk", False, False, Home.save_data)
 btn_hunger = Button("Hunger", 10, 25, 150, 75,
                      'coral2', 'coral1',"cornsilk", False, True, Home.open_hunger)
 btn_hydration = Button("Hydration", 170, 25, 150, 75,
@@ -140,7 +147,7 @@ HOME_BUTTONS = [btn_hunger, btn_hydration, btn_mood, btn_energy,
                 hunger_shadow, hydration_shadow, mood_shadow,
                 energy_shadow, hunger_bar, hydration_bar, mood_bar,
                 energy_bar, btn_inventory, btn_shop, btn_quit, 
-                btn_goals, btn_credits]
+                btn_save, btn_credits]
 
 
 # Uploading dragon PNGs and converting into pygame images

@@ -7,6 +7,7 @@ import random
 from items import SMALL_ITEMS
 from player import Player
 import numpy as np
+import time
 
 SCREEN_WIDTH = 650
 SCREEN_HEIGHT = 640
@@ -14,8 +15,8 @@ SCREEN_HEIGHT = 640
 
 class Shop(Scene):
     def __init__(self, display, gameStateManager, pet, player,
-                 background, button_list, perm_sprites, items):
-        super().__init__(display, gameStateManager, pet, player)
+                 background, button_list, perm_sprites, items, saveloadmanager):
+        super().__init__(display, gameStateManager, pet, player, saveloadmanager)
         self.buttons = button_list
         self.permanent_sprites = perm_sprites
         self.background = background
@@ -36,7 +37,7 @@ class Shop(Scene):
 
         # Randomly picking 8 indexes to select items to display in the shop
         self.item_selections = random.sample(range(0, len(self.items)), 8)
-        print(self.item_selections)
+        #print(self.item_selections)
         for i in range(len(self.item_selections)):
             self.products.append(self.items[self.item_selections[i]])
 
@@ -116,10 +117,14 @@ class Shop(Scene):
             button = self.buttons[i]
             product = self.products[i-2]
             if button.rect.collidepoint(mouse_pos):
-                print(f"You've Inspected a {product.get_name()}")
-                #self.player.buy_item(product)
-                self.player.set_unconfirmed_item(product)
-                self.gameStateManager.set_state('purchase')
+                if product.get_cost() > self.player.get_credits():
+                    #print(f"BROKE... You can't buy this")
+                    self.gameStateManager.set_state('broke')
+                else:
+                    print(f"You've Inspected a {product.get_name()}")
+                    #self.player.buy_item(product)
+                    self.player.set_unconfirmed_item(product)
+                    self.gameStateManager.set_state('purchase')
 
         #self.new_comment_type = 'item'
         #self.display_shopkeeper_text()
