@@ -6,31 +6,31 @@ Item Dictionary with the following format:
             image_path)}'''
 
 full_items = {
-    'fft':("French Toast", 2, .15, -0.05, 0.1,
+    'fft':("French Toast", 2, .15, -0.05, 0.1, False,
            '/Users/kevincellucci/Downloads/School_Work/CIS 350 - Software Engineering/Pet Sim Project/pet_simulator/practice_code/assets/Food sprites/French toast.png'),
-    'fs':("Sandwich", 4, .25, -.08, 0.15,
+    'fs':("Sandwich", 4, .25, -.08, 0.15, False, 
            '/Users/kevincellucci/Downloads/School_Work/CIS 350 - Software Engineering/Pet Sim Project/pet_simulator/practice_code/assets/Food sprites/Food sandwich.png'),
-    'fsal':("Salad", 3, .18, -0.03, 0.12,
+    'fsal':("Salad", 3, .18, -0.03, 0.12, False, 
             '/Users/kevincellucci/Downloads/School_Work/CIS 350 - Software Engineering/Pet Sim Project/pet_simulator/practice_code/assets/Food sprites/Salad.png'),
-    'lemonade':('Lemonade', 2, .01, .12, 0.08,
+    'lemonade':('Lemonade', 2, .01, .12, 0.08, False, 
                 '/Users/kevincellucci/Downloads/School_Work/CIS 350 - Software Engineering/Pet Sim Project/pet_simulator/practice_code/assets/Food sprites/Lemonade.png'),
-    'parfait':('Parfait', 3, .08, 0.02, 0.1,
+    'parfait':('Parfait', 3, .08, 0.02, 0.1, False,
                '/Users/kevincellucci/Downloads/School_Work/CIS 350 - Software Engineering/Pet Sim Project/pet_simulator/practice_code/assets/Food sprites/Food parfait.png'),
-    'cola':('Cola', 3, .01, .15, .1,
+    'cola':('Cola', 3, .01, .15, .1, False,
             '/Users/kevincellucci/Downloads/School_Work/CIS 350 - Software Engineering/Pet Sim Project/pet_simulator/practice_code/assets/Food sprites/Cola.png'),
-    'brac':("Bracelet", 4, 0, 0, 0,
+    'brac':("Bracelet", 4, 0, 0, 0, True,
             '/Users/kevincellucci/Downloads/School_Work/CIS 350 - Software Engineering/Pet Sim Project/pet_simulator/practice_code/assets/Clothes sprites/Bracelet.png'),
-    'pink_col':('Pink Collar', 5, 0, 0, 0,
-                '/Users/kevincellucci/Downloads/School_Work/CIS 350 - Software Engineering/Pet Sim Project/pet_simulator/practice_code/assets/Clothes sprites/pink_collar3.png'),
-    'purp_col':('Purple Collar', 5, 0, 0, 0,
+    'pink_col':('Pink Collar', 5, 0, 0, 0, True,
+                '/Users/kevincellucci/Downloads/School_Work/CIS 350 - Software Engineering/Pet Sim Project/pet_simulator/practice_code/assets/Clothes sprites/Pink collar.png'),
+    'purp_col':('Purple Collar', 5, 0, 0, 0, True,
                 '/Users/kevincellucci/Downloads/School_Work/CIS 350 - Software Engineering/Pet Sim Project/pet_simulator/practice_code/assets/Clothes sprites/Purple collar.png'),
-    'red_col':('Red Collar', 5, 0, 0, 0,
+    'red_col':('Red Collar', 5, 0, 0, 0, True,
                '/Users/kevincellucci/Downloads/School_Work/CIS 350 - Software Engineering/Pet Sim Project/pet_simulator/practice_code/assets/Clothes sprites/Red collar.png'),
-    'T_breath':('Breath Shirt', 10, 0, 0, 0,
+    'T_breath':('Breath Shirt', 10, 0, 0, 0, True,
                 '/Users/kevincellucci/Downloads/School_Work/CIS 350 - Software Engineering/Pet Sim Project/pet_simulator/practice_code/assets/Clothes sprites/Shirt breath.png'),
-    'T_moon':('Moon Shirt', 10, 0, 0, 0,
+    'T_moon':('Moon Shirt', 10, 0, 0, 0, True,
               '/Users/kevincellucci/Downloads/School_Work/CIS 350 - Software Engineering/Pet Sim Project/pet_simulator/practice_code/assets/Clothes sprites/Shirt moon.png'),
-    'T_star':('Star Shirt', 10, 0, 0, 0,
+    'T_star':('Star Shirt', 10, 0, 0, 0, True,
               '/Users/kevincellucci/Downloads/School_Work/CIS 350 - Software Engineering/Pet Sim Project/pet_simulator/practice_code/assets/Clothes sprites/Shirt star.png'),        
     }
 
@@ -103,12 +103,21 @@ class Item:
 
 
 SMALL_ITEMS = []
-index = 0
+LARGE_ITEMS = []
+index1 = 0
 for i in small_items:
-    values = list(small_items.values())[index]
+    values = list(small_items.values())[index1]
     SMALL_ITEMS.append(Item(i, values[0], values[1], values[2], values[3],
                     values[4], values[5], values[6]))
-    index += 1
+    index1 += 1
+
+index2 = 0
+for i in full_items:
+    values = list(full_items.values())[index2]
+    LARGE_ITEMS.append(Item(i, values[0], values[1], values[2], values[3],
+                    values[4], values[5], values[6]))
+    index2 += 1
+
 
 
 

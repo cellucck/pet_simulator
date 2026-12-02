@@ -54,7 +54,13 @@ class UsageConfirmation(Scene):
         self.gameStateManager.set_state('inventory')
 
     def use_item(self):
-        self.player.interact_pet(self.item)
+        # Checks if item is a consumable or a wearable item, calls corresponding player function
+        if self.item.get_type() is False:
+            self.player.interact_pet(self.item)
+        else:
+            self.player.equip_pet(self.item)
+
+        # Adjust the player's inventory to reflect the changes after an item is used
         current_inventory = self.player.get_inventory()
         current_inventory[self.item] -= 1
         print(f'Current Item Count: {current_inventory[self.item]}')

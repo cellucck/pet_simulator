@@ -1,4 +1,6 @@
-from items import SMALL_ITEMS, small_items
+from items import SMALL_ITEMS, small_items, full_items, LARGE_ITEMS
+import pygame
+
 
 '''
 File constructing the Player class, main actor
@@ -7,7 +9,7 @@ information as well as their in game info like
 credits, inventory, etc. Most of our app processes
 will happen as a result of the methods in this class
 '''
-
+pygame.init()
 class Player:
     def __init__(self, email, password, username, pet):
         self.email: str = email
@@ -83,7 +85,16 @@ class Player:
         pet :pet: object of pet type, this is the pet we are feeding
         wearable_item :wearable: the item we are equipping
         '''
-        pass
+        small_item_id = wearable_item.get_item_id()
+        large_item = None
+        for item in LARGE_ITEMS:
+            if item.get_item_id() == small_item_id:
+                large_item = item
+
+        self.pet.update_outfit(large_item)
+
+
+
 
 
     def buy_item(self, shop_item):

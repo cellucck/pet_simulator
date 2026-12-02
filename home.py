@@ -18,6 +18,13 @@ class Home(Scene):
         self.sprites = sprites_list
         self.background = background
         self.status_list = ["hunger", "hydration", "mood", "energy"]
+        self.pet_outfit = self.pet.get_outfit()
+        if self.pet_outfit is not None:
+            image = pygame.image.load(self.pet_outfit.get_image_path())
+            image = pygame.transform.scale(image, new_size)
+            oufit_sprite = PetSprite(image, image, image, 225, 220)
+            self.sprites.add(oufit_sprite)
+
     def run(self):
         self.display.blit(self.background, (0, 0))
         for event in pygame.event.get():
@@ -33,6 +40,8 @@ class Home(Scene):
 
         self.adjust_status()
         self.update_credits()
+        if self.pet.get_outfit() != self.pet_outfit:
+            self.update_outfit()
         self.sprites.draw(self.display)
         for button in self.buttons:
             button.draw(self.display)
@@ -70,6 +79,14 @@ class Home(Scene):
     def update_credits(self):
         self.buttons[-1] = Button(f"Credits: {self.player.get_credits()}", 490, SCREEN_HEIGHT-95, 150, 75, 
                      'green3', 'green3', 'white', False, False, None)
+
+    def update_outfit(self):
+        new_size = (450, 450)
+        self.pet_outfit = self.pet.get_outfit()
+        image = pygame.image.load(self.pet_outfit.get_image_path())
+        image = pygame.transform.scale(image, new_size)
+        oufit_sprite = PetSprite(image, image, image, 225, 220)
+        self.sprites.add(oufit_sprite)
 
 
 
