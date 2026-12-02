@@ -8,17 +8,15 @@ something like
 from pets import pet_type
 '''
 class Pet:
-    def __init__(self, name, pet_type, color):
+    def __init__(self, name):
         self.name = name
-        self.pet_type = pet_type
         self.age: float = 0
-        self.hunger_status: float = 1
-        self.energy_status: float = 1
-        self.hydration_status: float = 1
-        self.headware = None
+        self.hunger_status: float = 0.75
+        self.energy_status: float = 0.75
+        self.hydration_status: float = 0.75
+        self.mood_status: float = (self.hunger_status + self.energy_status + self.hydration_status)/3
+        self.status_list = [self.hunger_status, self.hydration_status, self.mood_status, self.energy_status]
         self.outfit = None
-        self.footware = None
-        self.color = color
         self.current_animation = None #stand still
         
 
@@ -35,15 +33,20 @@ class Pet:
     def get_hunger(self):
         return self.hunger_status
 
+    def get_mood(self):
+        return self.mood_status
+
     def get_energy(self):
         return self.energy_status
 
     def get_hydration(self):
         return self.hydration_status
 
+    def get_statuses(self):
+        return self.status_list
+
+
     #these might get combined (e.g. self.appearance)
-    def get_headware(self):
-        return self.headware
     def get_outfit(self):
         return self.outfit
     def get_footware(self):
@@ -55,23 +58,35 @@ class Pet:
         return self.current_animation
 
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
     
 
-    def update_status(self, status, value):
-        '''
-        is called after/when peforming some sort of pet-care activity as
-        the player. Essentially a setter function but for any one of our
-        statuses as they all will have a range of [0, 1]. So will verify
-        the "after update" status and adjust to make valid if needed
+    def update_hunger(self, value):
+        self.hunger_status += value
 
-        (this might need to be changed if we run into the different
-        statuses needing some sort of design difference. )
+        if self.hunger_status < 0:
+            self.hunger_status = 0
+        elif self.hunger_status > 1:
+            self.hunger_status = 1
 
-        args:
-        status -str?- the relevant pet status we want to update
-        value -float- the +/- value that we will update our status with
-        '''
-        pass
+    def update_hydration(self, value):
+        self.hydration_status += value
 
-    def update_appearance(self, new_appearance):
-        pass
+        if self.hydration_status < 0:
+            self.hydration_status = 0
+        elif self.hydration_status > 1:
+            self.hydration_status = 1
+
+    def update_energy(self, value):
+        self.energy_status += value
+
+        if self.energy_status < 0:
+            self.energy_status = 0
+        elif self.energy_status > 1:
+            self.energy_status = 1
+
+    def update_mood(self):
+        self.mood_status = (self.hunger_status + self.energy_status + self.hydration_status)/3
+
+    def update_outfit(self, new_article):
+        self.outfit = new_article
