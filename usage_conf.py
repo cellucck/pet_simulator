@@ -12,8 +12,8 @@ SCREEN_HEIGHT = 640
 
 class UsageConfirmation(Scene):
     def __init__(self, display, gameStateManager, pet, player,
-                     button_list):
-        super().__init__(display, gameStateManager, pet, player)
+                     button_list, saveloadmanager):
+        super().__init__(display, gameStateManager, pet, player, saveloadmanager)
         self.buttons = button_list
         self.sprites_list = pygame.sprite.Group()
         self.item = None

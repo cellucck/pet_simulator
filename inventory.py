@@ -13,10 +13,9 @@ SCREEN_HEIGHT = 640
 
 class Inventory(Scene):
     def __init__(self, display, gameStateManager, pet, player,
-                 button_list, sprites_list=None):
-            super().__init__(display, gameStateManager, pet, player)
+                 button_list,saveloadmanager):
+            super().__init__(display, gameStateManager, pet, player, saveloadmanager)
             self.buttons = button_list
-            self.sprites = sprites_list
             self.inventory = self.player.get_inventory()
             self.owned_items = self.player.get_items()
             self.owned_quantities = self.player.get_quantities()
@@ -40,6 +39,7 @@ class Inventory(Scene):
                     }
 
             self.owned_item_sprites = pygame.sprite.Group()
+            self.draw_owned_items()
                  
                  
 
@@ -96,7 +96,7 @@ class Inventory(Scene):
             location = self.item_slots[i+1]
             x = location[0]
             y = location[1]
-            print(f'Button index {i+3}')
+            #print(f'Button index {i+3}')
             self.buttons[i+3] = Button(f"Count: {quantity}", x, y, 125, 125, 'bisque2', 
                     'blanchedalmond', 'black',
                     True, True, Inventory.inspect_item)
@@ -106,12 +106,12 @@ class Inventory(Scene):
 
     def reset_buttons(self):
          inventory_slots = self.buttons[3:]
-         print(len(self.owned_items))
+         #print(len(self.owned_items))
          for i in range(3+len(self.owned_items), len(inventory_slots)):
               position = self.buttons[i].get_pos()
               x = position[0]
               y = position[1]
-              self.buttons[i] = Button(f"Count: []", x, y, 125, 125, 'bisque2', 
+              self.buttons[i] = Button(f"", x, y, 125, 125, 'bisque2', 
                     'blanchedalmond', 'black',
                     True, True, Inventory.inspect_item)
               
@@ -136,7 +136,7 @@ class Inventory(Scene):
                 'lightgreen', 'lightgreen', 'white', False, False, None)
 
     def update_inventory(self):
-        print('Updating')
+        #print('Updating')
         owned_items = list(self.inventory.keys())
         for i in range(len(owned_items)):
             new_size = (100, 100)
@@ -174,7 +174,7 @@ COLUMNS = [10, 145, 280, 415]
 INVENTORY_BUTTONS = [btn_shop, btn_back, btn_credits]
 
 def item_slot(i, j):
-    item_button = Button("Count: []", ROWS[i], COLUMNS[j], 125, 125, 'bisque2', 
+    item_button = Button("", ROWS[i], COLUMNS[j], 125, 125, 'bisque2', 
                         'blanchedalmond', 'black',
                        True, True, Inventory.inspect_item)
     
@@ -187,6 +187,5 @@ for j in range(len(COLUMNS)):
          item_slot(i, j)
 
 
-for i in range(3, len(INVENTORY_BUTTONS)):
-     print(i, INVENTORY_BUTTONS[i].rect)
+
 

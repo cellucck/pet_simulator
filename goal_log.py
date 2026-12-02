@@ -8,8 +8,8 @@ SCREEN_HEIGHT = 640
 
 class GoalLog(Scene):
     def __init__(self, display, gameStateManager, pet, player,
-                 goals_list, buttons_list):
-        super().__init__(display, gameStateManager, pet, player)
+                 goals_list, buttons_list, saveloadmanager):
+        super().__init__(display, gameStateManager, pet, player, saveloadmanager)
         self.goals = goals_list
         self.buttons = buttons_list
 

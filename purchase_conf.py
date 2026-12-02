@@ -12,8 +12,8 @@ SCREEN_HEIGHT = 640
 
 class PurchaseConfirmation(Scene):
     def __init__(self, display, gameStateManager, pet, player,
-                     button_list):
-        super().__init__(display, gameStateManager, pet, player)
+                     button_list, saveloadmanager):
+        super().__init__(display, gameStateManager, pet, player, saveloadmanager)
         self.buttons = button_list
         self.sprites_list = pygame.sprite.Group()
         self.item = None
@@ -56,7 +56,7 @@ class PurchaseConfirmation(Scene):
     def buy_item(self):
         purchase_item = self.player.get_unconfirmed_item()
         self.player.buy_item(purchase_item)
-        self.gameStateManager.set_state('shop')
+        self.gameStateManager.set_state('did_buy')
 
 
 btn_window = Button("Would you like to buy this item?", 120, 220, 400, 230, 
