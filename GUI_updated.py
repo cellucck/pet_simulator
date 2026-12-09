@@ -11,6 +11,8 @@ from usage_conf import UsageConfirmation, UCONF_BUTTONS
 from SaveLoadManager import SaveLoadSystem
 from cant_buy import CantBuy, CANTBUY_BUTTONS
 from bought_noti import DidBuy, DIDBUY_BUTTONS
+from minigame_menu import MinigameMenu, MINIGAME_MENU_BUTTONS
+
 import time
 from minigames.toy_catcher import ToyCatcher
 
@@ -48,6 +50,8 @@ class Game:
                                 self.SaveLoadManager, CANTBUY_BUTTONS)
         self.did_buy = DidBuy(self.screen, self.gameStateManager, self.pet, self.player,
                               self.SaveLoadManager, DIDBUY_BUTTONS)
+        self.minigame_menu = MinigameMenu(self.screen, self.gameStateManager, self.pet, self.player,
+                                          MINIGAME_MENU_BUTTONS, self.SaveLoadManager)
         self.toy_catcher = ToyCatcher(self.gameStateManager)
         self.states = {'home':self.home, 'inventory':self.inventory,
                        'shop':self.shop,
@@ -55,7 +59,8 @@ class Game:
                        'usage':self.usage_confirmation,
                        'broke':self.cant_buy, 
                        'did_buy':self.did_buy,
-                       'toy_catcher':self.toy_catcher
+                       'toy_catcher':self.toy_catcher,
+                       'minigame_menu':self.minigame_menu
                        }
 
 

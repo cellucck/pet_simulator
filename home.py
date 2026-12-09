@@ -90,8 +90,8 @@ class Home(Scene):
     def open_play(self):
         self.gameStateManager.set_state('inventory')
 
-    def open_toy_catcher(self):
-        self.gameStateManager.set_state('toy_catcher')
+    def open_minigames(self):
+        self.gameStateManager.set_state('minigame_menu')
 
     def update_pet_status(self, time_pass):
         self.pet.update_hunger(time_pass*-1*10**-6)
@@ -147,8 +147,8 @@ btn_quit = Button("Quit Game", 15, SCREEN_HEIGHT - 75, 200, 50,
                   "brown3", "brown2","cornsilk", False, False, Home.quit_game)
 btn_save = Button("SAVE", 230, SCREEN_HEIGHT - 75, 200, 50,
                     "darkseagreen4", "darkseagreen3","cornsilk", False, False, Home.save_data)
-btn_catcher = Button("Toy Catcher", 15, SCREEN_HEIGHT - 300, 200, 50,
-                     'cadetblue', 'cadetblue1', 'cornsilk', False, False, Home.open_toy_catcher)
+btn_minigames = Button("Minigames", 15, SCREEN_HEIGHT - 300, 200, 50,
+                     'cadetblue', 'cadetblue1', 'cornsilk', False, False, Home.open_minigames)
 btn_hunger = Button("Hunger", 10, 25, 150, 75,
                      'coral2', 'coral1',"cornsilk", False, True, Home.open_hunger)
 btn_hydration = Button("Hydration", 170, 25, 150, 75,
@@ -188,7 +188,7 @@ energy_shadow = Button("", 502, 75, 125, 10,
 HOME_BUTTONS = [btn_hunger, btn_hydration, btn_mood, btn_energy,
                 hunger_shadow, hydration_shadow, mood_shadow,
                 energy_shadow, btn_inventory, btn_shop, btn_quit, 
-                btn_save, btn_credits, btn_catcher]
+                btn_save, btn_credits, btn_minigames]
 
 
 # Uploading dragon PNGs and converting into pygame images
