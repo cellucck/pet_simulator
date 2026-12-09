@@ -33,18 +33,18 @@ class ToyCatcher:
 
         # Existing pet sprites from the project
         self.normal_pet = self.load_image(
-            'practice_code/assets/dragon0.png',
+            'assets/dragon_sprites/dragon0.png',
             (190, 190)
         )
 
         self.happy_pet = self.load_image(
-            'practice_code/assets/dragon_happy.png',
+            'assets/dragon_sprites/dragon_happy.png',
             (190, 190)
         )
 
         # Rope toy from Downloads
         self.toy_image = self.load_image(
-            'practice_code/assets/Toys/Toy_rope.png',
+            'assets/Toys/Toy_dog.png',
             (190, 125)
         )
 

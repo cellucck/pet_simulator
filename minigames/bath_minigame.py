@@ -23,8 +23,8 @@ class BathGame:
         self.gameStateManager = gamestatemanager
         self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
         self.clock = pygame.time.Clock()
-        self.happy_path = 'practice_code/assets/dragon_happy.png'
-        self.sad_path = 'practice_code/assets/dragon0.png'
+        self.happy_path = 'assets/dragon_sprites/dragon_happy.png'
+        self.sad_path = 'assets/dragon_sprites/dragon_sad.png'
 
 
         self.happy_pet = self.load_pet(self.happy_path)
