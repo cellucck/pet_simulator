@@ -28,24 +28,23 @@ class ToyCatcher:
     def __init__(self, gamestatemanager):
         self.gameStateManager = gamestatemanager
         self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
-        pygame.display.set_caption("Toy Catcher")
         self.clock = pygame.time.Clock()
         self.playing = True
 
         # Existing pet sprites from the project
         self.normal_pet = self.load_image(
-            '/Users/kevincellucci/Downloads/School_Work/CIS 350 - Software Engineering/Pet Sim Project/pet_simulator/practice_code/assets/dragon0.png',
+            'practice_code/assets/dragon0.png',
             (190, 190)
         )
 
         self.happy_pet = self.load_image(
-            '/Users/kevincellucci/Downloads/School_Work/CIS 350 - Software Engineering/Pet Sim Project/pet_simulator/practice_code/assets/dragon_happy.png',
+            'practice_code/assets/dragon_happy.png',
             (190, 190)
         )
 
         # Rope toy from Downloads
         self.toy_image = self.load_image(
-            '/Users/kevincellucci/Downloads/School_Work/CIS 350 - Software Engineering/Pet Sim Project/pet_simulator/practice_code/assets/Toys/Toy_rope.png',
+            'practice_code/assets/Toys/Toy_rope.png',
             (190, 125)
         )
 

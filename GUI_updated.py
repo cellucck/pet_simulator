@@ -11,10 +11,11 @@ from usage_conf import UsageConfirmation, UCONF_BUTTONS
 from SaveLoadManager import SaveLoadSystem
 from cant_buy import CantBuy, CANTBUY_BUTTONS
 from bought_noti import DidBuy, DIDBUY_BUTTONS
-from minigame_menu import MinigameMenu, MINIGAME_MENU_BUTTONS
+from minigame_menu import MinigameMenu, MINIGAME_MENU_BUTTONS, IMAGE_SPRITES
 
 import time
 from minigames.toy_catcher import ToyCatcher
+from minigames.bath_minigame import BathGame
 
 
 
@@ -26,6 +27,7 @@ FPS = 60
 class Game:
     def __init__(self, player, saveloadmanager):
         pygame.init()
+        pygame.display.set_caption('Pet Simulator')
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
         self.clock = pygame.time.Clock()
         self.current_login_time = time.time()
@@ -51,8 +53,9 @@ class Game:
         self.did_buy = DidBuy(self.screen, self.gameStateManager, self.pet, self.player,
                               self.SaveLoadManager, DIDBUY_BUTTONS)
         self.minigame_menu = MinigameMenu(self.screen, self.gameStateManager, self.pet, self.player,
-                                          MINIGAME_MENU_BUTTONS, self.SaveLoadManager)
+                                          MINIGAME_MENU_BUTTONS, IMAGE_SPRITES, self.SaveLoadManager)
         self.toy_catcher = ToyCatcher(self.gameStateManager)
+        self.bath_game = BathGame(self.gameStateManager)
         self.states = {'home':self.home, 'inventory':self.inventory,
                        'shop':self.shop,
                        'purchase':self.purchase_confirmation, 
@@ -60,7 +63,8 @@ class Game:
                        'broke':self.cant_buy, 
                        'did_buy':self.did_buy,
                        'toy_catcher':self.toy_catcher,
-                       'minigame_menu':self.minigame_menu
+                       'minigame_menu':self.minigame_menu,
+                       'bath_game':self.bath_game
                        }
 
 
@@ -68,11 +72,17 @@ class Game:
     def run(self):
 
         while True:
-            if self.gameStateManager.get_state() != 'toy_catcher':
-                self.states[self.gameStateManager.get_state()].run()
-            else:
+            if self.gameStateManager.get_state() == 'toy_catcher':
                 points = self.states[self.gameStateManager.get_state()].run()
                 self.player.update_credits(points)
+            elif self.gameStateManager.get_state() == 'bath_game':
+                print(f'Before: {self.pet.get_mood()}')
+                self.states[self.gameStateManager.get_state()].run()
+                self.pet.update_clean_level(1.0)
+                print(f'After: {self.pet.get_mood()}')
+            else:
+                self.states[self.gameStateManager.get_state()].run()
+    
             pygame.display.update()
 
             #now = pygame.time.get_ticks()
@@ -101,16 +111,14 @@ class GameStateManager:
         return self.current_state
 
     def set_state(self, new_state):
-        dont_stack= ['purchase', 'usage', 'did_buy', 'broke']
+        dont_stack= ['purchase', 'usage', 'did_buy']
         if new_state not in self.state_stack:
             if new_state not in dont_stack:
                 self.state_stack.append(new_state)
         self.current_state = new_state
 
     def go_back(self):
-        print(self.state_stack)
         self.state_stack.pop()
-        print(self.state_stack)
         self.set_state(self.state_stack[-1])
 
 

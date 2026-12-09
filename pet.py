@@ -14,8 +14,9 @@ class Pet:
         self.hunger_status: float = 0.75
         self.energy_status: float = 0.75
         self.hydration_status: float = 0.75
-        self.mood_status: float = (self.hunger_status + self.energy_status + self.hydration_status)/3
-        self.status_list = [self.hunger_status, self.hydration_status, self.mood_status, self.energy_status]
+        self.clean_level: float = 1.0
+        self.mood_status: float = ((self.clean_level + self.hunger_status + self.energy_status + self.hydration_status)/4)
+        self.status_list = [self.hunger_status, self.hydration_status, self.mood_status, self.energy_status, self.clean_level]
         self.outfit = [None, None, None]
         self.current_animation = None #stand still
         
@@ -41,6 +42,9 @@ class Pet:
 
     def get_hydration(self):
         return self.hydration_status
+
+    def get_clean_level(self):
+        return self.clean_level
 
     def get_statuses(self):
         return self.status_list
@@ -86,8 +90,21 @@ class Pet:
         elif self.energy_status > 1:
             self.energy_status = 1
 
+    def update_clean_level(self, value):
+        self.clean_level += value
+        
+        if self.clean_level < 0:
+            self.clean_level = 0
+        elif self.clean_level > 1:
+            self.clean_levelS = 1
+
+
     def update_mood(self):
-        self.mood_status = (self.hunger_status + self.energy_status + self.hydration_status)/3
+        self.mood_status = ((self.clean_level + self.hunger_status + self.energy_status + self.hydration_status)/4)
+        if self.mood_status > 1.0:
+            self.mood_status = 1.0
+        elif self.mood_status < 0.0:
+            self.mood_status = 0.0
 
     def update_outfit(self, new_article):
         type = 'Collar'
