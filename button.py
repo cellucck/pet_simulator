@@ -80,6 +80,9 @@ class Button:
         else:
             self.color = self.normal_color
 
+    def get_rect(self):
+        return self.rect
+
     def change_length(self, new_length):
         x = self.rect[0]
         y = self.rect[1]

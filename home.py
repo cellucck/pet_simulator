@@ -5,6 +5,7 @@ from pet_sprite import PetSprite
 from button import Button
 import random
 from pet import Pet
+import time
 
 SCREEN_WIDTH = 650
 SCREEN_HEIGHT = 640
@@ -12,15 +13,19 @@ SCREEN_HEIGHT = 640
 
 class Home(Scene):
     def __init__(self, display, gameStateManager, pet, 
-                 player, background, button_list, sprites_list,
+                 player, background, login_time, button_list, sprites_list,
                  saveloadmanager):
         super().__init__(display, gameStateManager, pet, player, saveloadmanager)
+        self.current_time = login_time
+        if self.player.get_save_time() != 0:
+            self.update_pet_status(self.current_time - self.player.get_save_time())
         self.buttons = button_list
         self.sprites = sprites_list
         self.background = background
         self.status_list = ["hunger", "hydration", "mood", "energy"]
         self.pet_outfit = []
         self.outfit_sprites = pygame.sprite.Group()
+        self.timer = 0
         if len(self.pet_outfit) != 0:
             for article in self.pet_outfit:
                 new_size = (450, 450)
@@ -28,6 +33,19 @@ class Home(Scene):
                 image = pygame.transform.scale(image, new_size)
                 article_sprite = PetSprite(image, image, image, 225, 220)
                 self.outfit_sprites.add(article_sprite)
+
+
+        self.status_bars = [
+            Button("", 22, 75, 125*self.pet.get_hunger(), 10,'white', 'white', "cornsilk", False, False, None),
+            Button("", 182, 75, 125*self.pet.get_hydration(), 10,'white', 'white',"cornsilk", False, False, None),
+            Button("", 342, 75, 125*self.pet.get_mood(), 10,'white', 'white',"cornsilk", False, False, None),
+            Button("", 502, 75, 125*self.pet.get_energy(), 10,'white', 'white',"cornsilk", False, False, None)]
+        for i in range(len(self.status_bars)):
+            self.buttons.append(self.status_bars[i])
+
+
+    
+
 
     def run(self):
         self.display.blit(self.background, (0, 0))
@@ -41,14 +59,15 @@ class Home(Scene):
 
             self.sprites.update()
 
-
-        self.adjust_status()
+        self.count_timer()
         self.update_credits()
         self.update_outfit()
         self.sprites.draw(self.display)
         self.outfit_sprites.draw(self.display)
+        self.adjust_status()
         for button in self.buttons:
             button.draw(self.display)
+        
 
         
 
@@ -71,29 +90,48 @@ class Home(Scene):
     def open_play(self):
         self.gameStateManager.set_state('inventory')
 
+    def update_pet_status(self, time_pass):
+        self.pet.update_hunger(time_pass*-1*10**-6)
+        self.pet.update_hydration(time_pass*-1*10**-6)
+        self.pet.update_energy(time_pass*-1*10**-6)
+
+    def count_timer(self):
+        self.timer += 1
+        if self.timer % 125 == 1:
+            self.pet.update_hunger(-0.005)
+            self.pet.update_hydration(-0.005)
+            self.pet.update_energy(-0.005)
+
+        
+
     def adjust_status(self):
-        self.buttons[8].change_length(125*self.pet.get_hunger())
-        self.buttons[9].change_length(125*self.pet.get_hydration())
-        self.buttons[10].change_length(125*self.pet.get_mood())
-        self.buttons[11].change_length(125*self.pet.get_energy())
+        self.buttons[13].change_length(125*self.pet.get_hunger())
+        self.buttons[14].change_length(125*self.pet.get_hydration())
+        self.buttons[15].change_length(125*self.pet.get_mood())
+        self.buttons[16].change_length(125*self.pet.get_energy())
 
     def update_credits(self):
-        self.buttons[-1] = Button(f"Credits: {self.player.get_credits()}", 490, SCREEN_HEIGHT-95, 150, 75, 
+        self.buttons[12] = Button(f"Credits: {self.player.get_credits()}", 490, SCREEN_HEIGHT-95, 150, 75, 
                      'green3', 'green3', 'white', False, False, None)
 
     def update_outfit(self):
         if self.pet_outfit != self.pet.get_outfit():
             self.outfit_sprites.empty()
-            for article in self.pet.get_outfit():
-                self.pet_outfit.append(article)
-                new_size = (450, 450)
-                image = pygame.image.load(article.get_image_path())
-                image = pygame.transform.scale(image, new_size)
-                article_sprite = PetSprite(image, image, image, 225, 220)
-                self.outfit_sprites.add(article_sprite)
+            outfit_list = self.pet.get_outfit()
+            #sorted_oufit = sorted(outfit_list, key=lambda x: 'Shirt' not in x.get_name())
+            for article in outfit_list:
+                if article is not None:
+                    self.pet_outfit.append(article)
+                    new_size = (450, 450)
+                    image = pygame.image.load(article.get_image_path())
+                    image = pygame.transform.scale(image, new_size)
+                    article_sprite = PetSprite(image, image, image, 225, 220)
+                    self.outfit_sprites.add(article_sprite)
+    
 
 
     def save_data(self):
+        self.player.save_timestamp()
         self.saveLoadManager.save_game_data([self.player, self.pet], ["player", "pet"])
 
 
@@ -121,32 +159,29 @@ btn_credits = Button("Credits: ", 490, SCREEN_HEIGHT-95, 150, 75,
 # Create buttons that represent the actual PetCare statues
 hunger_shadow = Button("", 22, 75, 125, 10,
                        "gray",'gray',"cornsilk",  False, None)
-hunger_bar = Button("", 22, 75, 0, 10,
-                    'white', 'white', "cornsilk")
+#hunger_bar = Button("", 22, 75, 0, 10,
+#                    'white', 'white', "cornsilk")
 
 
 hydration_shadow = Button("", 182, 75, 125, 10,
                           'gray', 'gray',"cornsilk", False, None)
-hydration_bar = Button("", 182, 75, 0, 10,
-                       'white', 'white',"cornsilk")
+#hydration_bar = Button("", 182, 75, 0, 10,
+#                       'white', 'white',"cornsilk")
 
 
 mood_shadow = Button("", 342, 75, 125, 10,
                      'gray', 'gray',"cornsilk")
-mood_bar = Button("", 342, 75, 0, 10,
-                  'white', 'white',"cornsilk")
+#mood_bar = Button("", 342, 75, 0, 10,'white', 'white',"cornsilk")
 
 
 energy_shadow = Button("", 502, 75, 125, 10,
                        'gray', 'gray',"cornsilk", False, None)
-energy_bar = Button("", 502, 75, 0, 10,
-                    'white', 'white',"cornsilk", False, None)
+#energy_bar = Button("", 502, 75, 0, 10,'white', 'white',"cornsilk", False, None)
 
 # Create Button list and add all created buttons
 HOME_BUTTONS = [btn_hunger, btn_hydration, btn_mood, btn_energy,
                 hunger_shadow, hydration_shadow, mood_shadow,
-                energy_shadow, hunger_bar, hydration_bar, mood_bar,
-                energy_bar, btn_inventory, btn_shop, btn_quit, 
+                energy_shadow, btn_inventory, btn_shop, btn_quit, 
                 btn_save, btn_credits]
 
 

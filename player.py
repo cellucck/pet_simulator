@@ -1,5 +1,6 @@
 from items import SMALL_ITEMS, small_items, full_items, LARGE_ITEMS
 import pygame
+import time
 
 
 '''
@@ -17,6 +18,7 @@ class Player:
         self.username: str = username 
         self.pet = pet
         self.credits: int = 50
+        self.last_save: float = 0.0
         self.owned_items: list = []
         self.owned_quantities: list = []
         self.inventory: dict = {}  # {item type : quantity}
@@ -40,6 +42,9 @@ class Player:
     def get_credits(self):
         return self.credits
 
+    def get_save_time(self):
+        return self.last_save
+
     def get_inventory(self):
         return self.inventory
 
@@ -54,8 +59,15 @@ class Player:
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+    def update_credits(self, line_price):
+        self.credits += line_price
+    
     def update_items(self):
         self.owned_items = list(self.inventory.keys())
+
+    def save_timestamp(self):
+        self.last_save = time.time()
+        print(f'Save Stamped {self.last_save}')
 
     def update_quantities(self):
         self.owned_quantities = list(self.inventory.values())
@@ -89,7 +101,21 @@ class Player:
             if item.get_item_id() == small_item_id:
                 large_item = item
 
-        self.pet.update_outfit(large_item)
+        replaced_item = self.pet.update_outfit(large_item)
+        if replaced_item is not None:
+            small_replaced_item = self.convert_small(replaced_item)
+            self.update_credits(small_replaced_item.get_cost())
+            self.buy_item(small_replaced_item)
+
+    def convert_small(self, item):
+        big_item_id = item.get_item_id()
+        small_item = None
+        for item in SMALL_ITEMS:
+            if item.get_item_id() == big_item_id:
+                small_item = item
+
+        return small_item
+        
 
 
 
@@ -125,33 +151,7 @@ class Player:
             self.update_quantities()
 
 
-       
 
-    def create_goal(self):
-        '''
-        this method prompts the user for all the needed information
-        that we will use to classify the goal
-
-        returns
-        goal :self-care goal:
-        '''
-        pass
-
-    def log_goal(self, goal):
-        '''
-        user selects a goal to update and enters their progress update
-        - how much has been completed (quanttitative goals)
-        - mark complete (quantitative and yes/no goals)
-
-        method confirms the entry validity and then updates accordingly
-
-        arguments
-        goal :goal: the goal we want to update
-
-        returns
-        none (for now)
-        '''
-        pass
 
     def perform_task(self, task):
         '''

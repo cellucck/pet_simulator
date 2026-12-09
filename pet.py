@@ -16,7 +16,7 @@ class Pet:
         self.hydration_status: float = 0.75
         self.mood_status: float = (self.hunger_status + self.energy_status + self.hydration_status)/3
         self.status_list = [self.hunger_status, self.hydration_status, self.mood_status, self.energy_status]
-        self.outfit = []
+        self.outfit = [None, None, None]
         self.current_animation = None #stand still
         
 
@@ -90,4 +90,19 @@ class Pet:
         self.mood_status = (self.hunger_status + self.energy_status + self.hydration_status)/3
 
     def update_outfit(self, new_article):
-        self.outfit.append(new_article)
+        type = 'Collar'
+        if 'Shirt' in new_article.get_name():
+            type = 'Shirt'
+        if 'Bracelet' in new_article.get_name():
+            type = 'Bracelet'
+
+        outfit_indexes = {'Shirt':0, 'Collar':1, 'Bracelet':2}
+        current_outfit = self.get_outfit()
+        index = outfit_indexes[type]
+        replaced_item = current_outfit[index]
+        self.outfit[index] = new_article
+
+
+        
+        return replaced_item
+        
