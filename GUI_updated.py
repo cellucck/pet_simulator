@@ -12,6 +12,7 @@ from SaveLoadManager import SaveLoadSystem
 from cant_buy import CantBuy, CANTBUY_BUTTONS
 from bought_noti import DidBuy, DIDBUY_BUTTONS
 import time
+from minigames.toy_catcher import ToyCatcher
 
 
 
@@ -47,12 +48,14 @@ class Game:
                                 self.SaveLoadManager, CANTBUY_BUTTONS)
         self.did_buy = DidBuy(self.screen, self.gameStateManager, self.pet, self.player,
                               self.SaveLoadManager, DIDBUY_BUTTONS)
+        self.toy_catcher = ToyCatcher(self.gameStateManager)
         self.states = {'home':self.home, 'inventory':self.inventory,
                        'shop':self.shop,
                        'purchase':self.purchase_confirmation, 
                        'usage':self.usage_confirmation,
                        'broke':self.cant_buy, 
-                       'did_buy':self.did_buy
+                       'did_buy':self.did_buy,
+                       'toy_catcher':self.toy_catcher
                        }
 
 
@@ -60,7 +63,11 @@ class Game:
     def run(self):
 
         while True:
-            self.states[self.gameStateManager.get_state()].run()
+            if self.gameStateManager.get_state() != 'toy_catcher':
+                self.states[self.gameStateManager.get_state()].run()
+            else:
+                points = self.states[self.gameStateManager.get_state()].run()
+                self.player.update_credits(points)
             pygame.display.update()
 
             #now = pygame.time.get_ticks()

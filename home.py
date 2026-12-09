@@ -90,6 +90,9 @@ class Home(Scene):
     def open_play(self):
         self.gameStateManager.set_state('inventory')
 
+    def open_toy_catcher(self):
+        self.gameStateManager.set_state('toy_catcher')
+
     def update_pet_status(self, time_pass):
         self.pet.update_hunger(time_pass*-1*10**-6)
         self.pet.update_hydration(time_pass*-1*10**-6)
@@ -105,10 +108,10 @@ class Home(Scene):
         
 
     def adjust_status(self):
-        self.buttons[13].change_length(125*self.pet.get_hunger())
-        self.buttons[14].change_length(125*self.pet.get_hydration())
-        self.buttons[15].change_length(125*self.pet.get_mood())
-        self.buttons[16].change_length(125*self.pet.get_energy())
+        self.buttons[14].change_length(125*self.pet.get_hunger())
+        self.buttons[15].change_length(125*self.pet.get_hydration())
+        self.buttons[16].change_length(125*self.pet.get_mood())
+        self.buttons[17].change_length(125*self.pet.get_energy())
 
     def update_credits(self):
         self.buttons[12] = Button(f"Credits: {self.player.get_credits()}", 490, SCREEN_HEIGHT-95, 150, 75, 
@@ -144,6 +147,8 @@ btn_quit = Button("Quit Game", 15, SCREEN_HEIGHT - 75, 200, 50,
                   "brown3", "brown2","cornsilk", False, False, Home.quit_game)
 btn_save = Button("SAVE", 230, SCREEN_HEIGHT - 75, 200, 50,
                     "darkseagreen4", "darkseagreen3","cornsilk", False, False, Home.save_data)
+btn_catcher = Button("Toy Catcher", 15, SCREEN_HEIGHT - 300, 200, 50,
+                     'cadetblue', 'cadetblue1', 'cornsilk', False, False, Home.open_toy_catcher)
 btn_hunger = Button("Hunger", 10, 25, 150, 75,
                      'coral2', 'coral1',"cornsilk", False, True, Home.open_hunger)
 btn_hydration = Button("Hydration", 170, 25, 150, 75,
@@ -178,11 +183,12 @@ energy_shadow = Button("", 502, 75, 125, 10,
                        'gray', 'gray',"cornsilk", False, None)
 #energy_bar = Button("", 502, 75, 0, 10,'white', 'white',"cornsilk", False, None)
 
+
 # Create Button list and add all created buttons
 HOME_BUTTONS = [btn_hunger, btn_hydration, btn_mood, btn_energy,
                 hunger_shadow, hydration_shadow, mood_shadow,
                 energy_shadow, btn_inventory, btn_shop, btn_quit, 
-                btn_save, btn_credits]
+                btn_save, btn_credits, btn_catcher]
 
 
 # Uploading dragon PNGs and converting into pygame images
