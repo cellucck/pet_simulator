@@ -6,7 +6,8 @@ First, click the "Code" button in the top right of the main repo page, and
 copy the code link. 
 
 Then open a terminal on your computer, make sure git is installed, and 
-type git clone https://github.com/cellucck/pet_simulator.git
+type 
+git clone https://github.com/cellucck/pet_simulator.git
 
 This will copy the entire repository onto your computer (if you want it 
 in a specifc folder, just make sure your terminal command is running in that
