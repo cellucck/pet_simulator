@@ -13,6 +13,20 @@ SCREEN_HEIGHT = 640
 class Shop(Scene):
     def __init__(self, display, gameStateManager, pet, player,
                  background, button_list, perm_sprites, items, saveloadmanager):
+        '''
+        Initialize Shop class with passed arguments already initialzed in game_engine.py
+
+        Arguments:
+        display : pygame.screen : main display for the program
+        gameStateManager : gameStateManager : manages switching between game scenes
+        pet: Pet : Pet object that contains all the pet data
+        player: Player : Player object that contains all user data
+        background: image: Background image for the shop
+        button_list : list : list of all buttons for Inventory display
+        perm_sprites : sprite.Group: static sprites for shop display
+        items : list : items to get displayed in shop window
+        saveloadmanager : saveLoadManager : object write save data to save files
+        '''
         super().__init__(display, gameStateManager, pet, player, saveloadmanager)
         self.buttons = button_list
         self.permanent_sprites = perm_sprites
@@ -32,15 +46,17 @@ class Shop(Scene):
         self.items = items
         self.products = []
 
-        # Randomly picking 8 indexes to select items to display in the shop
+        ## RANDOM SHOP SELECITON AND PLACEMENT
+        # Randomly pick 8 indexes to select items to display in the shop
         self.item_selections = random.sample(range(0, len(self.items)), 8)
-        #print(self.item_selections)
         for i in range(len(self.item_selections)):
             self.products.append(self.items[self.item_selections[i]])
 
-        # Randomly picking 8 indexes that correspond to the self.item_slots locations
+        # Randomly pick 8 indexes that correspond to the self.item_slots locations
         self.item_assignments = random.sample(range(1, 9), 8)
         self.item_sprites = pygame.sprite.Group()
+
+        # Draw item sprites once selection have been made
         for i in range(len(self.products)):
             new_size = (100, 100)
             item = self.products[i]
@@ -56,119 +72,112 @@ class Shop(Scene):
             new_sprite = PetSprite(scaled_image, scaled_image, scaled_image, x+15, y+25)
             self.item_sprites.add(new_sprite)
 
-
-        #self.conditional_sprites = condit_sprites
-        self.current_comment_type = ''
-        self.new_comment_type = 'welcome' 
-        self.message_button = self.buttons[2]
-        self.comment = ''
-
-
     
     def run(self):
+        '''Run Shop game loop'''
         self.display.fill('lightgreen')
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
 
-
             for button in self.buttons:
                 button.update(event, self)
             
         self.permanent_sprites.draw(self.display)
         self.update_credits()
-        #self.conditional_sprites.draw(self.display)
         for button in self.buttons:
             button.draw(self.display)
         
         self.item_sprites.draw(self.display)
 
         pygame.display.flip()
-    
-        
-
-    def open_inventory(self):
-        self.gameStateManager.set_state('inventory')
-
-    def open_home(self):
-        self.gameStateManager.set_state('home')
 
     def go_back(self):
+        '''Switch to most recent game state'''
         self.gameStateManager.go_back()
 
     def quit_game(self):
         pygame.quit()
         sys.exit()
 
-    def set_comment(self, new_comment):
-        self.comment = new_comment
-
-    def say_hi(self):
-        self.new_comment_type = 'welcome'
-        self.display_shopkeeper_text()
-
     def inspect_item(self):
+        '''
+        Determine item that gets clicked by user interaction
+        and attempt to switch game state to confirmation purcase
+        (if user can't afford then handle that occurence)
+        '''
         mouse_pos = pygame.mouse.get_pos()
         for i in range(2, len(self.buttons)):
+            # Set button and product in that item slot
             button = self.buttons[i]
             product = self.products[i-2]
+
+            # Execute if the the item is where the mouse pos is
             if button.rect.collidepoint(mouse_pos):
                 if product.get_cost() > self.player.get_credits():
-                    #print(f"BROKE... You can't buy this")
+                    # Switch scene to denial state if item is too expensive
                     self.gameStateManager.set_state('broke')
                 else:
-                    print(f"You've Inspected a {product.get_name()}")
-                    #self.player.buy_item(product)
+                    # Otherwise switch to purchase confirmation state
                     self.player.set_unconfirmed_item(product)
                     self.gameStateManager.set_state('purchase')
 
-
-    def buy_item(self, item):
-        pass
         
         
     def update_credits(self):
+        '''Update credit button to reflect current player credit data'''
         self.buttons[1] = Button(f"Credits: {self.player.get_credits()}", 440, 15, 200, 50,
                      "cadetblue3", "cadetblue3", "white", False, False, None)
 
-        
-btn_back = Button("Back", 12, 15, 200, 50,
-                "brown3", "brown2","cornsilk", False, False, Shop.go_back)
-btn_credits = Button("Credits: [Data]", 440, 15, 200, 50,
-                     "cadetblue3", "cadetblue3", "cornsilk", False, False, None)
+## Rest of file initializes data that is imported into game_engine.py, and then
+## is passed back into the Shop class 
 
+# Instantiate buttons and store buttons   
+btn_back = Button("Back", 12, 15, 200, 50,
+                "brown3", "brown2","cornsilk",
+                False, False, Shop.go_back)
+btn_credits = Button("Credits: [Data]", 440, 15, 200, 50,
+                     "cadetblue3", "cadetblue3", "cornsilk",
+                     False, False, None)
 
 SHOP_BUTTONS = [btn_back, btn_credits]
 
-COLUMNS = [SCREEN_HEIGHT - 270, SCREEN_HEIGHT - 135]
-ROWS = [47, 187, 327, 467]
 def create_item_slots(i, j):
+    '''
+    Create button at shop grid location i, j and 
+    append to SHOP_BUTTONS list
+    '''
     item_button = Button("Price: []", ROWS[i], COLUMNS[j], 125, 125, 
                          'bisque2','blanchedalmond', 'black', 
                          True, True, Shop.inspect_item)
     SHOP_BUTTONS.append(item_button)
 
+# Create grid for item slots in shop display
+COLUMNS = [SCREEN_HEIGHT - 270, SCREEN_HEIGHT - 135]
+ROWS = [47, 187, 327, 467]
+
 for i in range(len(ROWS)):
     for j in range(len(COLUMNS)):
         create_item_slots(i, j)
 
+# Load in Shop Images
 shop_panel_image = pygame.image.load(
-    'assets/Shop.png'
-)
-merchant_image = pygame.image.load(
-    'assets/merchant_sprites/Merchant_openeye_openmouth.png'
-)
-merchant_hover_image = pygame.image.load(
-    'assets/merchant_sprites/Merchant closedeye_closedmouth.png'
-)
-wallpaper_image = pygame.image.load(
-    'assets/merchant_sprites/Merchant wallpaper.png'
-)
-desk_image = pygame.image.load(
-    'assets/merchant_sprites/Merchant desk.png'
-)
+    'assets/Shop.png')
 
+merchant_image = pygame.image.load(
+    'assets/merchant_sprites/Merchant_openeye_openmouth.png')
+
+merchant_hover_image = pygame.image.load(
+    'assets/merchant_sprites/Merchant closedeye_closedmouth.png')
+
+wallpaper_image = pygame.image.load(
+    'assets/merchant_sprites/Merchant wallpaper.png')
+
+desk_image = pygame.image.load(
+    'assets/merchant_sprites/Merchant desk.png')
+
+# Turn images into sprites and add to SHOP_SPRITES Group
 shop_panel = PetSprite(shop_panel_image, shop_panel_image, shop_panel_image, 0, 90)
 merchant_sprite = PetSprite(merchant_image, merchant_image, merchant_hover_image, 75, 10)
 wallpaper_sprite = PetSprite(wallpaper_image, wallpaper_image, wallpaper_image, 0, 0)

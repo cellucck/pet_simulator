@@ -1,17 +1,23 @@
 import pygame
 
 class Button:
+    '''
+    Construct Button Class which takes an input arguements and creates a drawable
+    pygame rect for display and user GUI interaction. Buttons can be dyanmic or static, 
+    rounded or sharp on the corners, and can have an action that affects the game
+    '''
     def __init__(self, text, x, y, width, height, normal_color,
                  hover_color, font_color, rounded=False, status=False, action=None):
         '''
         Intizialize Button appearance and functionality
-        Keyword Arguments
-        text - The lettering the button will display
-        x, y - starting coordinates for the button rect
-        width, heigh - size indicators
-        normal_color, hover_color - resting and hovering color
-        status - True if a Pet Status button, False if not
-        action - what the button does if pressed
+
+        Arguments
+        text : str: The lettering the button will display
+        x, y : int :  starting coordinates for the button rect
+        width, height : int : size indicators
+        normal_color, hover_color : str : resting and hovering color
+        status : bool : True if a Pet Status button, False if not
+        action : function call : what function the button class if pressed
         '''
         pygame.init()
         self.text = text
@@ -24,7 +30,7 @@ class Button:
         self.hover_color = hover_color
         self.font_color = font_color
 
-        # Current displayed button color
+        # Actively displayed button color
         self.color = normal_color
 
         # action that the button performs when clicked
@@ -82,6 +88,10 @@ class Button:
         return self.rect
 
     def change_length(self, new_length):
+        '''
+        Changes the length to passed new_length arg.
+        Used for changing the length of status bars in home.py
+        '''
         x = self.rect[0]
         y = self.rect[1]
         width =  new_length
