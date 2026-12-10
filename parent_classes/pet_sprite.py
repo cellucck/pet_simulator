@@ -1,7 +1,4 @@
 import pygame
-from pygame.sprite import Sprite
-import random
-import time
 
 
 
@@ -54,10 +51,6 @@ class PetSprite(pygame.sprite.Sprite):
         else:
             self.set_image(self.normal_image)
 
-    def blink(self):
-        random_num = random.randint(1, 100)
-        if random_num == 1:
-            self.set_image(self.blink)
             
 
       
