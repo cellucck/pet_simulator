@@ -52,8 +52,10 @@ class Inventory(Scene):
             for button in self.buttons:
                  button.update(event, self)
 
-
-
+        if self.filter != self.player.get_current_filter():
+             self.filter = self.player.get_current_filter()
+             self.draw_owned_items()
+             print(self.filter)
         for button in self.buttons:
             button.draw(self.display)
         self.update_credits()
@@ -86,32 +88,36 @@ class Inventory(Scene):
 
     def draw_owned_items(self):
          self.owned_item_sprites.empty()
-         owned_items = self.owned_items
-         for i in range(len(owned_items)):
-            new_size = (100, 100)
-            item = owned_items[i]
-            quantity = self.inventory[item]
-            image = pygame.image.load(item.get_image_path())
-            image = pygame.transform.scale(image, new_size)
-            location = self.item_slots[i+1]
-            x = location[0]
-            y = location[1]
-            #print(f'Button index {i+3}')
-            self.buttons[i+3] = Button(f"Count: {quantity}", x, y, 125, 125, 'bisque2', 
-                    'blanchedalmond', 'black',
-                    True, True, Inventory.inspect_item)
-            new_sprite = PetSprite(image, image, image, x+15, y+25)
-            self.owned_item_sprites.add(new_sprite)
-            self.reset_buttons()
+         owned_items = []
 
-    def reset_buttons(self):
-         inventory_slots = self.buttons[3:]
-         #print(len(self.owned_items))
-         for i in range(3+len(self.owned_items), len(inventory_slots)):
-              position = self.buttons[i].get_pos()
-              x = position[0]
-              y = position[1]
-              self.buttons[i] = Button(f"", x, y, 125, 125, 'bisque2', 
+         if self.filter == 'none':
+              owned_items = list(self.inventory.keys())
+         else: 
+              owned_items = []
+              for item in self.inventory.keys():
+                   if item.get_filter() == self.filter:
+                        owned_items.append(item)
+         for i in range(16):
+            if i < len(owned_items):
+               new_size = (100, 100)
+               item = owned_items[i]
+               quantity = self.inventory[item]
+               image = pygame.image.load(item.get_image_path())
+               image = pygame.transform.scale(image, new_size)
+               location = self.item_slots[i+1]
+               x = location[0]
+               y = location[1]
+               #print(f'Button index {i+3}')
+               self.buttons[i+3] = Button(f"Count: {quantity}", x, y, 125, 125, 'bisque2', 
+                         'blanchedalmond', 'black',
+                         True, True, Inventory.inspect_item)
+               new_sprite = PetSprite(image, image, image, x+15, y+25)
+               self.owned_item_sprites.add(new_sprite)
+            else:
+               location = self.item_slots[i+1]
+               x = location[0]
+               y = location[1]
+               self.buttons[i+3] = Button(f"", x, y, 125, 125, 'bisque2', 
                     'blanchedalmond', 'black',
                     True, True, Inventory.inspect_item)
               

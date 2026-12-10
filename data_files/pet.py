@@ -95,8 +95,8 @@ class Pet:
         
         if self.clean_level < 0:
             self.clean_level = 0
-        elif self.clean_level > 1:
-            self.clean_levelS = 1
+        elif self.clean_level > 1.0:
+            self.clean_level = 1
 
 
     def update_mood(self):

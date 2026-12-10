@@ -47,10 +47,20 @@ class MinigameMenu(Scene):
          self.gameStateManager.go_back()
 
     def play_toy_catcher(self):
-         self.gameStateManager.set_state('toy_catcher')
+         ticks_since = self.player.get_play_log()[1]
+         if ticks_since > 25:
+          self.player.update_play_log('toy_catcher')
+          self.gameStateManager.set_state('toy_catcher')
+         else:
+              print('This game is on cooldown!!')
 
     def play_bath_game(self):
-         self.gameStateManager.set_state('bath_game')
+          ticks_since = self.player.get_play_log()[0]
+          if ticks_since > 25:
+               self.player.update_play_log('bath_game')
+               self.gameStateManager.set_state('bath_game')
+          else:
+               print('This game is on cooldown!!')
 
     def quit_game(self):
             pygame.quit()

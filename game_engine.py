@@ -65,23 +65,25 @@ class Game:
                        'minigame_menu':self.minigame_menu,
                        'bath_game':self.bath_game
                        }
+        self.counter = 0
 
 
 
     def run(self):
-
+        
         while True:
             if self.gameStateManager.get_state() == 'toy_catcher':
                 points = self.states[self.gameStateManager.get_state()].run()
                 self.player.update_credits(points)
             elif self.gameStateManager.get_state() == 'bath_game':
-                print(f'Before: {self.pet.get_mood()}')
                 self.states[self.gameStateManager.get_state()].run()
                 self.pet.update_clean_level(1.0)
-                print(f'After: {self.pet.get_mood()}')
             else:
                 self.states[self.gameStateManager.get_state()].run()
-    
+            self.counter += 1
+            if self.counter % 125 == 1:
+                self.player.increment_play_log()
+
             pygame.display.update()
 
             #now = pygame.time.get_ticks()

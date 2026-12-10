@@ -24,6 +24,7 @@ class Player:
         self.inventory: dict = {}  # {item type : quantity}
         self.current_filter = 'none'
         self.unconfirmed_item = None
+        self.play_log = [25, 25]
 
 
 
@@ -61,8 +62,21 @@ class Player:
     def get_unconfirmed_item(self):
         return self.unconfirmed_item
 
+    def get_play_log(self):
+        return self.play_log
+
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+    def update_play_log(self, game):
+        if game == 'bath_game':
+            self.play_log[0] = 0
+        if game == 'toy_catcher':
+            self.play_log[1] = 0
+
+    def increment_play_log(self):
+        self.play_log[0] += 1
+        self.play_log[1] += 1
+    
     def set_filter(self, filter):
         self.current_filter = filter
         

@@ -5,7 +5,7 @@ Item Dictionary with the following format:
             image_path)}'''
 
 full_items = {
-    'fft':("French Toast", .18, .15, -0.05, 0.1, False, 'food',
+    'fft':("French Toast", 4, .15, -0.05, 0.1, False, 'food',
            'assets/Food sprites/French toast.png'),
     'fs':("Sandwich", 4, .25, -.08, 0.2, False, 'food',
            'assets/Food sprites/Food sandwich.png'), 
@@ -48,7 +48,7 @@ full_items = {
     }
 
 small_items = {
-    'fft':("French Toast", .18, .15, -0.05, 0.1, False, 'food',
+    'fft':("French Toast", 4, .15, -0.05, 0.1, False, 'food',
                'assets/125x125_sprites/resized food/food french toast small.png'),
     'fs':("Sandwich", 4, .25, -.08, 0.2, False,  'food',
             'assets/125x125_sprites/resized food/food sandwich small.png'),
