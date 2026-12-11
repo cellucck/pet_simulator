@@ -1,0 +1,326 @@
+@startuml classes
+set namespaceSeparator none
+class "BathGame" as bath_minigame.BathGame {
+  MAX_AMOUNT : int
+  SOAP : str
+  WATER : str
+  bubbles : list
+  clock
+  finished : bool
+  gameStateManager
+  happy_path : str
+  happy_pet
+  mouse_held : bool
+  pet_rect
+  rinse_amount : int
+  running : bool
+  sad_path : str
+  sad_pet
+  screen
+  soap_amount : int
+  soap_button
+  tool : str
+  water_button
+  draw_background()
+  draw_bathtub()
+  draw_bubbles()
+  draw_button(rect, color, text, selected)
+  draw_progress_bar(x, y, amount, color)
+  draw_soap_tool(mx, my)
+  draw_water_tool(mx, my)
+  load_pet(path)
+  reset_game()
+  run()
+}
+class "Button" as button.Button {
+  action : NoneType
+  color
+  font : Font
+  font_color
+  hover_color
+  normal_color
+  rect
+  rounded : bool
+  status : bool
+  text
+  text_rect
+  text_surf
+  change_length(new_length)
+  draw(surface)
+  get_color()
+  get_pos()
+  get_rect()
+  set_color(new_color)
+  update(event, scene)
+}
+class "CantBuy" as cant_buy.CantBuy {
+  buttons
+  sprites_list
+  go_back()
+  run()
+}
+class "DidBuy" as bought_noti.DidBuy {
+  buttons
+  sprites_list
+  open_shop()
+  run()
+}
+class "Game" as game_engine.Game {
+  SaveLoadManager
+  bath_game : BathGame
+  cant_buy : CantBuy
+  clock
+  counter : int
+  current_login_time
+  did_buy : DidBuy
+  gameStateManager
+  home : Home
+  inventory : Inventory
+  minigame_menu : MinigameMenu
+  pet
+  player
+  purchase_confirmation : PurchaseConfirmation
+  screen
+  shop : Shop
+  states : dict
+  toy_catcher : ToyCatcher
+  usage_confirmation : UsageConfirmation
+  run()
+}
+class "GameStateManager" as game_engine.GameStateManager {
+  current_state
+  state_stack : list
+  get_state()
+  go_back()
+  set_state(new_state)
+}
+class "Home" as home.Home {
+  background
+  buttons
+  current_time
+  outfit_sprites
+  pet_outfit : list
+  sprites
+  status_bars : list
+  status_list : list
+  timer : int
+  adjust_status()
+  count_timer()
+  open_hunger()
+  open_hydration()
+  open_inventory()
+  open_minigames()
+  open_shop()
+  quit_game()
+  run()
+  save_data()
+  update_credits()
+  update_outfit()
+  update_pet_status(time_pass)
+}
+class "Inventory" as inventory.Inventory {
+  buttons
+  columns : list
+  filter
+  inventory
+  item_slots : dict
+  owned_item_sprites
+  owned_items
+  owned_quantities
+  rows : list
+  draw_owned_items()
+  go_back()
+  inspect_item()
+  open_home()
+  open_shop()
+  quit_game()
+  run()
+  update_credits()
+  update_inventory()
+}
+class "Item" as items.Item {
+  cost
+  energy_effect
+  filter
+  hunger_effect
+  hydration_effect
+  image_path
+  item_id
+  name
+  wearable : bool
+  get_cost()
+  get_energy_effect()
+  get_filter()
+  get_hunger_effect()
+  get_hydration_effect()
+  get_image_path()
+  get_item_id()
+  get_name()
+  get_type()
+}
+class "MinigameMenu" as minigame_menu.MinigameMenu {
+  buttons
+  inventory
+  owned_items
+  owned_quantities
+  sprites
+  go_back()
+  play_bath_game()
+  play_toy_catcher()
+  quit_game()
+  run()
+  update_credits()
+}
+class "Pet" as pet.Pet {
+  age : float
+  clean_level : float, int
+  energy_status : float, int
+  hunger_status : float, int
+  hydration_status : float, int
+  mood_status : float
+  name
+  outfit : list
+  status_list : list
+  get_age()
+  get_clean_level()
+  get_energy()
+  get_hunger()
+  get_hydration()
+  get_mood()
+  get_name()
+  get_outfit()
+  get_pet_type()
+  get_statuses()
+  update_clean_level(value)
+  update_energy(value)
+  update_hunger(value)
+  update_hydration(value)
+  update_mood()
+  update_outfit(new_article)
+}
+class "PetSprite" as pet_sprite.PetSprite {
+  blink
+  hitbox
+  hover_image
+  image
+  normal_image
+  rect
+  get_image()
+  set_image(image_variant)
+  update()
+}
+class "Player" as player.Player {
+  credits : int
+  current_filter : str
+  email : str
+  inventory : dict
+  last_save : float
+  owned_items : list
+  owned_quantities : list
+  password : str
+  pet
+  play_log : list
+  unconfirmed_item : NoneType
+  username : str
+  buy_item(shop_item)
+  convert_small(item)
+  equip_pet(wearable_item)
+  get_credits()
+  get_current_filter()
+  get_email()
+  get_inventory()
+  get_items()
+  get_password()
+  get_pet()
+  get_play_log()
+  get_quantities()
+  get_save_time()
+  get_unconfirmed_item()
+  get_username()
+  increment_play_log()
+  interact_pet(item)
+  save_timestamp()
+  set_filter(filter)
+  set_unconfirmed_item(new_product)
+  update_credits(line_price)
+  update_items()
+  update_play_log(minigame)
+  update_quantities()
+}
+class "PurchaseConfirmation" as purchase_conf.PurchaseConfirmation {
+  buttons
+  item : NoneType
+  sprites_list
+  buy_item()
+  confirm_item()
+  go_back()
+  run()
+}
+class "SaveLoadSystem" as SaveLoadManager.SaveLoadSystem {
+  file_extension
+  save_folder
+  check_for_file(name)
+  load_data(name)
+  load_game_data(files_to_load, default_data)
+  save_data(data, name)
+  save_game_data(data_to_save, file_names)
+}
+class "Scene" as scene.Scene {
+  display
+  gameStateManager
+  pet
+  player
+  saveLoadManager
+  {abstract}run()
+}
+class "Shop" as shop.Shop {
+  background
+  buttons
+  columns : list
+  item_assignments : list
+  item_selections : list
+  item_slots : dict
+  item_sprites
+  items
+  permanent_sprites
+  products : list
+  rows : list
+  go_back()
+  inspect_item()
+  quit_game()
+  run()
+  update_credits()
+}
+class "ToyCatcher" as toy_catcher.ToyCatcher {
+  STATE_COUNTDOWN : str
+  STATE_GAME_OVER : str
+  STATE_PLAYING : str
+  STATE_START : str
+  catches : int
+  clock
+  countdown_start : int
+  drag_offset : tuple
+  dragging : bool
+  gameStateManager
+  happy_pet
+  misses : int
+  normal_pet
+  pet_rect
+  playing : bool
+  previous_time : NoneType
+  run_start : int
+  screen
+  state : str
+  toy_image
+  toy_rect
+  draw_background()
+  draw_center_text(text, y, selected_font, color)
+  draw_hud(elapsed)
+  finish_game(elapsed)
+  load_image(path, size)
+  run()
+  spawn_toy()
+  start_countdown()
+}
+game_engine.GameStateManager --* game_engine.Game : gameStateManager
+@enduml

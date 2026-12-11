@@ -1,0 +1,37 @@
+@startuml packages
+set namespaceSeparator none
+package "SaveLoadManager" as SaveLoadManager {
+}
+package "bath_minigame" as bath_minigame {
+}
+package "bought_noti" as bought_noti {
+}
+package "button" as button {
+}
+package "cant_buy" as cant_buy {
+}
+package "game_engine" as game_engine {
+}
+package "home" as home {
+}
+package "inventory" as inventory {
+}
+package "items" as items {
+}
+package "minigame_menu" as minigame_menu {
+}
+package "pet" as pet {
+}
+package "pet_sprite" as pet_sprite {
+}
+package "player" as player {
+}
+package "purchase_conf" as purchase_conf {
+}
+package "scene" as scene {
+}
+package "shop" as shop {
+}
+package "toy_catcher" as toy_catcher {
+}
+@enduml
