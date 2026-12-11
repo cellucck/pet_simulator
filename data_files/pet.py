@@ -72,7 +72,7 @@ class Pet:
 
     def update_energy(self, value):
         '''
-        Add passed in 'value' argyment to self.energy_status
+        Add passed in 'value' argument to self.energy_status
         and keep within range [0, 1]
         '''
         self.energy_status += value

@@ -19,6 +19,7 @@ SCREEN_WIDTH = 650
 SCREEN_HEIGHT = 640
 FPS = 60
 
+
 class Game:
     '''
     Construct main Game class. Intialize all the needed data for the game
@@ -30,7 +31,8 @@ class Game:
         
         Arguments:
         player: Player : player object that contains user info and Pet object
-        saveloadmanager: SaveLoadManager : save system for writing/reading game saves
+        saveloadmanager: SaveLoadManager : save system for writing/reading
+        game saves
         '''
         pygame.init()
         pygame.display.set_caption('Pet Simulator')
@@ -49,34 +51,41 @@ class Game:
                          self.player, BACKGROUND, self.current_login_time,
                          HOME_BUTTONS, HOME_SPRITES, self.SaveLoadManager)
         self.inventory = Inventory(self.screen, self.gameStateManager, self.pet, 
-                                   self.player, INVENTORY_BUTTONS, self.SaveLoadManager)
-        self.shop = Shop(self.screen, self.gameStateManager, self.pet, self.player,
-                         None, SHOP_BUTTONS, SHOP_SPRITES, SMALL_ITEMS, self.SaveLoadManager)
-        self.purchase_confirmation = PurchaseConfirmation(self.screen, self.gameStateManager, 
-                                                          self.pet, self.player, CONF_BUTTONS,
-                                                          self.SaveLoadManager)
-        self.usage_confirmation = UsageConfirmation(self.screen, self.gameStateManager, self.pet,
-                                                    self.player, UCONF_BUTTONS,
-                                                    self.SaveLoadManager)
-        self.cant_buy = CantBuy(self.screen, self.gameStateManager, self.pet, self.player,
+                                   self.player, INVENTORY_BUTTONS,
+                                   self.SaveLoadManager)
+        self.shop = Shop(self.screen, self.gameStateManager, self.pet,
+                         self.player, None, SHOP_BUTTONS, SHOP_SPRITES,
+                         SMALL_ITEMS, self.SaveLoadManager)
+        self.purchase_confirmation = PurchaseConfirmation(
+                    self.screen, self.gameStateManager, 
+                    self.pet, self.player, CONF_BUTTONS,
+                    self.SaveLoadManager)
+        self.usage_confirmation = UsageConfirmation(
+                    self.screen, self.gameStateManager, self.pet,
+                    self.player, UCONF_BUTTONS,
+                    self.SaveLoadManager)
+        self.cant_buy = CantBuy(self.screen, self.gameStateManager,
+                                self.pet, self.player,
                                 self.SaveLoadManager, CANTBUY_BUTTONS)
-        self.did_buy = DidBuy(self.screen, self.gameStateManager, self.pet, self.player,
-                              self.SaveLoadManager, DIDBUY_BUTTONS)
-        self.minigame_menu = MinigameMenu(self.screen, self.gameStateManager, self.pet, self.player,
-                                          MINIGAME_MENU_BUTTONS, IMAGE_SPRITES, self.SaveLoadManager)
+        self.did_buy = DidBuy(self.screen, self.gameStateManager, self.pet, 
+                              self.player,self.SaveLoadManager, DIDBUY_BUTTONS)
+        self.minigame_menu = MinigameMenu(self.screen, self.gameStateManager,
+                                          self.pet, self.player,
+                                          MINIGAME_MENU_BUTTONS, 
+                                          IMAGE_SPRITES, self.SaveLoadManager)
         self.toy_catcher = ToyCatcher(self.gameStateManager)
         self.bath_game = BathGame(self.gameStateManager)
 
         # Create state dictionary for gameStateManager to access
-        self.states = {'home':self.home, 'inventory':self.inventory,
-                       'shop':self.shop,
-                       'purchase':self.purchase_confirmation, 
-                       'usage':self.usage_confirmation,
-                       'broke':self.cant_buy, 
-                       'did_buy':self.did_buy,
-                       'toy_catcher':self.toy_catcher,
-                       'minigame_menu':self.minigame_menu,
-                       'bath_game':self.bath_game}
+        self.states = {'home' : self.home, 'inventory': self.inventory,
+                       'shop' : self.shop,
+                       'purchase' : self.purchase_confirmation,
+                       'usage' : self.usage_confirmation,
+                       'broke' : self.cant_buy,
+                       'did_buy' : self.did_buy,
+                       'toy_catcher' : self.toy_catcher,
+                       'minigame_menu' : self.minigame_menu,
+                       'bath_game' : self.bath_game}
         
         # Start a counter (used for game cooldowns)
         self.counter = 0
@@ -108,6 +117,7 @@ class Game:
             pygame.display.update()
                 
             self.clock.tick(FPS)
+
 
 class GameStateManager:
     '''Create GameStateManager class to handle scene switching'''
@@ -152,16 +162,14 @@ class GameStateManager:
         self.state_stack.pop()
         self.set_state(self.state_stack[-1])
 
+
 if __name__ == "__main__":
     SaveLoadManager = SaveLoadSystem(".save", "save_data")
     new_buddy = Pet('friend')
-    #user1 = Player('krcellucci@gmail.com', '123abc', 'krcellucci',
-                   #new_buddy)
 
-    saved_user = SaveLoadManager.load_game_data(["player"], [Player('joesmith@gmail.com', '123abc', 'smithjoe',
-                   new_buddy)])
+    saved_user = SaveLoadManager.load_game_data(
+        ["player"], [Player('joesmith@gmail.com', '123abc', 'smithjoe',
+        new_buddy)])
     game = Game(saved_user, SaveLoadManager)
 
-
     game.run()
-

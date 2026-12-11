@@ -81,8 +81,10 @@ class Player:
         '''Reset the cooldown counter for arg: minigame to 0'''
         if minigame == 'bath_game':
             self.play_log[0] = 0
-        if minigame == 'toy_catcher':
+        elif minigame == 'toy_catcher':
             self.play_log[1] = 0
+
+        return 0
 
     def increment_play_log(self):
         '''Increment the cooldown counter for both minigames'''
@@ -184,7 +186,7 @@ class Player:
         shop_item :str: the id of the item the player is trying to buy
         '''
         cost = shop_item.get_cost()
-        if cost > self.credits:
+        if cost > self.get_credits():
             print("You don't have enough money to buy this item!")
             
         else:
