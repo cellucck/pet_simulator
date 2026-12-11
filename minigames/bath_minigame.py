@@ -1,6 +1,7 @@
 
 import pygame
 import random
+from scenes.scene import Scene
 
 pygame.init()
 WHITE = (255, 255, 255)
@@ -18,7 +19,7 @@ font = pygame.font.SysFont("timesnewroman", 25)
 button_font = pygame.font.SysFont("timesnewroman", 27, bold=True)
 
 
-class BathGame:
+class BathGame(Scene):
     def __init__(self, gamestatemanager):
         self.gameStateManager = gamestatemanager
         self.screen = pygame.display.set_mode((WIDTH, HEIGHT))

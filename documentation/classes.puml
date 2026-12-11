@@ -323,4 +323,30 @@ class "ToyCatcher" as toy_catcher.ToyCatcher {
   start_countdown()
 }
 game_engine.GameStateManager --* game_engine.Game : gameStateManager
+
+
+shop.Shop --|> scene.Scene 
+inventory.Inventory --|> scene.Scene 
+bought_noti.DidBuy --|> scene.Scene 
+cant_buy.CantBuy --|> scene.Scene 
+home.Home --|> scene.Scene 
+minigame_menu.MinigameMenu --|> scene.Scene 
+purchase_conf.PurchaseConfirmation --|> scene.Scene 
+usage_conf.UsageConfirmation --|> scene.Scene 
+bath_minigame.BathGame --|> scene.Scene 
+toy_catcher.ToyCatcher  --|> scene.Scene 
+
+scene.Scene -- game_engine.Game
+items.Item -- player.Player
+
+scene.Scene ..> player.Player
+scene.Scene ..> pet.Pet
+scene.Scene ..> game_engine.GameStateManager
+scene.Scene ..> SaveLoadManager.SaveLoadSystem
+scene.Scene ..> pet_sprite.PetSprite
+scene.Scene ..> button.Button
+
+game_engine.Game ..> player.Player
+game_engine.Game ..> SaveLoadManager.SaveLoadSystem
+
 @enduml

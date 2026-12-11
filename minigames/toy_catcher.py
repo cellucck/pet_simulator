@@ -1,8 +1,8 @@
 
 import pygame
 import random
-import os
 import math
+from scenes.scene import Scene
 
 pygame.init()
 WHITE = (255, 255, 255)
@@ -24,7 +24,7 @@ font = pygame.font.SysFont("timesnewroman", 30)
 small_font = pygame.font.SysFont("timesnewroman", 23)
 countdown_font = pygame.font.SysFont("timesnewroman", 110, bold=True)
 
-class ToyCatcher:
+class ToyCatcher(Scene):
     def __init__(self, gamestatemanager):
         self.gameStateManager = gamestatemanager
         self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
